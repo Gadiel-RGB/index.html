@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tech Level</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#020617;
+color:white;
+}
+
+header{
+background:#020617;
+padding:30px;
+text-align:center;
+border-bottom:2px solid #38bdf8;
+}
+
+header h1{
+color:#38bdf8;
+font-size:40px;
+}
+
+nav{
+background:#0f172a;
+padding:15px;
+text-align:center;
+}
+
+nav a{
+color:white;
+margin:15px;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav a:hover{
+color:#38bdf8;
+}
+
+.hero{
+padding:60px;
+text-align:center;
+background:linear-gradient(90deg,#020617,#0f172a);
+}
+
+.search input{
+padding:10px;
+width:260px;
+border-radius:6px;
+border:none;
+}
+
+.products{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+padding:40px;
+}
+
+.product{
+background:#0f172a;
+width:260px;
+margin:20px;
+padding:20px;
+border-radius:10px;
+text-align:center;
+border:1px solid #1e293b;
+transition:0.3s;
+}
+
+.product:hover{
+transform:scale(1.05);
+border-color:#38bdf8;
+}
+
+.product img{
+width:100%;
+border-radius:10px;
+}
+
+.price{
+color:#22c55e;
+font-size:20px;
+}
+
+button{
+background:#38bdf8;
+border:none;
+padding:10px;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#0ea5e9;
+}
+
+.cart{
+position:fixed;
+top:10px;
+right:10px;
+background:#38bdf8;
+padding:10px;
+border-radius:6px;
+}
+
+/* VISTA PRODUCTO */
+
+.producto-vista{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+justify-content:center;
+align-items:center;
+}
+
+.producto-box{
+background:white;
+color:black;
+display:flex;
+gap:30px;
+padding:40px;
+border-radius:10px;
+width:800px;
+}
+
+.producto-img img{
+width:300px;
+border-radius:10px;
+}
+
+.producto-info ul{
+text-align:left;
+}
+
+/* PAGO */
+
+.pago{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+justify-content:center;
+align-items:center;
+}
+
+.pago-box{
+background:white;
+color:black;
+padding:30px;
+border-radius:10px;
+text-align:center;
+width:350px;
+}
+
+footer{
+background:#020617;
+text-align:center;
+padding:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Tech Level</h1>
+<p>Tecnología al siguiente nivel</p>
+
+</header>
+
+<div class="cart">
+🛒 <span id="cart">0</span>
+</div>
+
+<nav>
+
+<a href="#">Inicio</a>
+<a href="#productos">Productos</a>
+<a href="#">Sobre nosotros</a>
+<a href="#">Contacto</a>
+
+</nav>
+
+<div class="hero">
+
+<h2>Componentes de PC de alto rendimiento</h2>
+
+<div class="search">
+<input placeholder="Buscar producto..." id="buscar" onkeyup="buscar()">
+</div>
+
+</div>
+
+<section class="products" id="productos">
+
+<!-- PROCESADOR -->
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7">
+
+<h3>Procesador Gaming</h3>
+
+<p class="price">299€</p>
+
+<button onclick="addCart()">Añadir carrito</button>
+
+<button onclick="verProducto(
+'Procesador Gaming',
+'Procesador de alto rendimiento ideal para gaming',
+'299€',
+'https://images.unsplash.com/photo-1587202372775-e229f172b9d7',
+['8 núcleos','Alta velocidad','Ideal gaming','Bajo consumo']
+)">Comprar</button>
+
+</div>
+
+<!-- RAM -->
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1518770660439-4636190af475">
+
+<h3>RAM 16GB</h3>
+
+<p class="price">89€</p>
+
+<button onclick="addCart()">Añadir carrito</button>
+
+<button onclick="verProducto(
+'RAM 16GB',
+'Memoria RAM de alta velocidad',
+'89€',
+'https://images.unsplash.com/photo-1518770660439-4636190af475',
+['DDR4','3200MHz','16GB','Alta velocidad']
+)">Comprar</button>
+
+</div>
+
+<!-- SSD -->
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1593642634443-44adaa06623a">
+
+<h3>SSD 1TB</h3>
+
+<p class="price">129€</p>
+
+<button onclick="addCart()">Añadir carrito</button>
+
+<button onclick="verProducto(
+'SSD 1TB',
+'Disco SSD ultrarrápido',
+'129€',
+'https://images.unsplash.com/photo-1593642634443-44adaa06623a',
+['1TB','NVMe','Alta velocidad','Ideal gaming']
+)">Comprar</button>
+
+</div>
+
+</section>
+
+<!-- VISTA PRODUCTO -->
+
+<div id="productoVista" class="producto-vista">
+
+<div class="producto-box">
+
+<div class="producto-img">
+
+<img id="imgProducto">
+
+</div>
+
+<div class="producto-info">
+
+<h2 id="tituloProducto"></h2>
+
+<p id="descripcionProducto"></p>
+
+<h3 id="precioProducto"></h3>
+
+<ul id="caracteristicas"></ul>
+
+<button onclick="abrirPago()">Comprar ahora</button>
+
+<button onclick="cerrarProducto()">Cerrar</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PAGO -->
+
+<div class="pago" id="pago">
+
+<div class="pago-box">
+
+<h2>Finalizar compra</h2>
+
+<input placeholder="Nombre"><br><br>
+
+<input placeholder="Dirección"><br><br>
+
+<input placeholder="Tarjeta"><br><br>
+
+<button onclick="alert('Compra realizada correctamente')">Pagar</button>
+
+<br><br>
+
+<button onclick="cerrarPago()">Cancelar</button>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>© 2026 Tech Level</p>
+
+</footer>
+
+<script>
+
+let cart=0
+
+function addCart(){
+cart++
+document.getElementById("cart").innerText=cart
+}
+
+/* BUSCADOR */
+
+function buscar(){
+
+let input=document.getElementById("buscar").value.toLowerCase()
+let productos=document.getElementsByClassName("product")
+
+for(let i=0;i<productos.length;i++){
+
+let nombre=productos[i].innerText.toLowerCase()
+
+if(nombre.includes(input)){
+productos[i].style.display="block"
+}else{
+productos[i].style.display="none"
+}
+
+}
+
+}
+
+/* PRODUCTO */
+
+function verProducto(nombre,desc,precio,img,caracts){
+
+document.getElementById("tituloProducto").innerText=nombre
+document.getElementById("descripcionProducto").innerText=desc
+document.getElementById("precioProducto").innerText="Precio: "+precio
+document.getElementById("imgProducto").src=img
+
+let lista=document.getElementById("caracteristicas")
+
+lista.innerHTML=""
+
+caracts.forEach(c=>{
+lista.innerHTML+="<li>"+c+"</li>"
+})
+
+document.getElementById("productoVista").style.display="flex"
+
+}
+
+function cerrarProducto(){
+document.getElementById("productoVista").style.display="none"
+}
+
+/* PAGO */
+
+function abrirPago(){
+document.getElementById("pago").style.display="flex"
+}
+
+function cerrarPago(){
+document.getElementById("pago").style.display="none"
+}
+
+</script>
+
+</body>
+</html>
